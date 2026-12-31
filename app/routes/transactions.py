@@ -32,5 +32,9 @@ def create_transaction():
     if missing:
         return jsonify({"error": f"Missing fields: {', '.join(missing)}"}), 400
 
-    row = transaction_service.create(data)
+    try:
+        row = transaction_service.create(data)
+    except Exception:
+        return jsonify({"error": "Failed to create transaction"}), 500
+
     return jsonify(row), 201
