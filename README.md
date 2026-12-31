@@ -114,6 +114,63 @@ All four fields are required.
 
 ---
 
+## Testing
+
+### Run the tests
+
+```bash
+source venv/bin/activate
+python -m pytest tests/ -v
+```
+
+Each test uses a temporary CSV file so the real `data/transactions.csv` is never touched.
+
+### What each test covers
+
+| Test | What it checks |
+|------|----------------|
+| `test_health` | `GET /api/health` returns `200` and `{"status": "ok"}` |
+| `test_get_transactions_empty` | `GET /api/transactions` returns an empty list when the CSV is empty |
+| `test_get_transactions_sorted` | `GET /api/transactions` returns rows sorted by `Transaction Date` ascending, even when the CSV is written out of order |
+| `test_create_transaction_success` | `POST /api/transactions` with a valid body returns `201`, echoes all submitted fields, and sets `Status` to one of the three valid values |
+| `test_create_transaction_missing_fields` | `POST /api/transactions` with one or more fields absent returns `400` with an `"error"` key naming the missing fields |
+| `test_create_transaction_server_error` | `POST /api/transactions` returns `500` when the service layer raises an exception |
+
+---
+
+### Manual testing with curl
+
+**Health check**
+```bash
+curl http://localhost:5000/api/health
+```
+
+**List all transactions**
+```bash
+curl http://localhost:5000/api/transactions
+```
+
+**Create a transaction**
+```bash
+curl -X POST http://localhost:5000/api/transactions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "Transaction Date": "2025-06-01",
+    "Account Number": "1234-5678-9012",
+    "Account Holder Name": "Jane Doe",
+    "Amount": "99.99"
+  }'
+```
+
+**Missing fields (triggers 400)**
+```bash
+curl -X POST http://localhost:5000/api/transactions \
+  -H "Content-Type: application/json" \
+  -d '{"Amount": "50.00"}'
+```
+
+---
+
 ## Project Structure
 
 ```
