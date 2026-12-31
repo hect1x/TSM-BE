@@ -5,19 +5,11 @@ from pathlib import Path
 
 from flask import Blueprint, jsonify, request
 
+from app.constants.transactions import FIELDNAMES, STATUSES
+
 transactions_bp = Blueprint("transactions", __name__)
 
 CSV_PATH = Path(__file__).resolve().parents[2] / "data" / "transactions.csv"
-
-FIELDNAMES = [
-    "Transaction Date",
-    "Account Number",
-    "Account Holder Name",
-    "Amount",
-    "Status",
-]
-
-STATUSES = ["Pending", "Settled", "Failed"]
 
 
 def _read_csv() -> list[dict]:
