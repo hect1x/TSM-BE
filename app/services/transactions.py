@@ -1,4 +1,5 @@
 import csv
+from datetime import date
 import random
 from pathlib import Path
 
@@ -11,7 +12,8 @@ def get_all() -> list[dict]:
     if not CSV_PATH.exists():
         return []
     with CSV_PATH.open(newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    return sorted(rows, key=lambda r: date.fromisoformat(r["Transaction Date"]))
 
 
 def create(data: dict) -> dict:
