@@ -192,3 +192,19 @@ backend/
 ├── requirements.txt         # Python dependencies
 └── run.py                   # Entry point — starts the Flask development server
 ```
+
+---
+
+## AI Usage
+
+This project was built with the assistance of [Kiro](https://kiro.dev), an AI coding assistant.
+
+Kiro was used throughout the development process to:
+
+- Scaffold the Flask project structure (app factory, blueprints, service/route separation)
+- Write the CSV read/write logic and sorting in the service layer
+- Set up CORS and route registration
+- Write the pytest test suite, including fixtures that isolate tests from the real CSV
+- Write and refine this README
+
+All code was reviewed and approved at each step. Architectural decisions — such as separating constants, services, and routes into distinct layers — were made collaboratively, with Kiro providing options and trade-offs where relevant.
